@@ -156,6 +156,9 @@
       .research-copy {
         padding-top: 1.6em;
       }
+      .research-copy a { color: #FFD166; text-underline-offset: 3px; }
+      .research-copy a:visited { color: #D8B4FE; }
+      .research-copy a:hover, .research-copy a:focus-visible { color: #FFE8A3; }
       .research-copy p:first-child {
         margin-top: 0;
       }
@@ -284,7 +287,7 @@
         <p>Under the mentorship of Dr. Steven Giacalone, I studied two transiting brown dwarfs, <strong>LP 261-75C</strong> and <strong>AD 3116B</strong>, using the 200-inch Hale Telescope at Caltech's Palomar Observatory. Brown dwarfs bridge the mass range between planets and stars. They can orbit stars just like planets, but with masses of roughly 13–80 Jupiter masses, they cannot sustain hydrogen fusion. LP 261-75C and AD 3116B both orbit their stars about every two days and are about 20% as massive as their host stars.</p>
         <p>A primary transit is when the brown dwarf crosses in front of its star from our viewpoint. However, when the brown dwarf passes behind the star, we see a <strong>secondary eclipse</strong>: a small dip in the system's light as the brown dwarf disappears from view. We can measure the secondary eclipse depth to estimate the thermal emission of the brown dwarf.</p>
         <p>Because brown dwarfs cool as they age, we can compare our measurements with cooling models to estimate the ages of these brown dwarf–M dwarf systems. The cooling models suggest ages of <strong>0.4–1.3 billion years for AD 3116B</strong> and <strong>1.3–2.9 billion years for LP 261-75C</strong>, with the ranges reflecting differences between the evolutionary models.</p>
-        <p>I presented this project at AAS 248, earning a Chambliss Honorable Mention award. I have since submitted this paper to the <em>Publications of the Astronomical Society of the Pacific</em>!</p>
+        <p>I presented this project at AAS 248, earning a Chambliss Honorable Mention award. I have since submitted this paper to the <em>Publications of the Astronomical Society of the Pacific</em>! <a href="https://arxiv.org/pdf/2611.30451" target="_blank" rel="noopener noreferrer">Read more about this work here.</a></p>
       </div>
     </div>
   </section>
@@ -294,8 +297,9 @@
     <div class="research-layout">
       <div class="research-copy">
         <p>Under the mentorship of Dr. David Rebolledo at the Joint ALMA Observatory in Santiago, Chile, I researched the Carina Nebula's <strong>Northern Cloud</strong> and <strong>Southern Pillars</strong>. These are two star-forming regions, where molecular gas, composed mainly of hydrogen, collapses under gravity to form new stars. The Northern Cloud lies next to the <strong>Trumpler 14</strong> open cluster and is heavily irradiated by its massive O-type stars. In contrast, the Southern Pillars region lies farther away and experiences much weaker stellar radiation.</p>
-        <p>In this work, I used radio observations to investigate how these two regions form stars. I compared molecular tracers such as <sup>13</sup>CO and N<sub>2</sub>H<sup>+</sup> to assess how well they trace dense gas, and produced velocity decomposition maps to identify distinct gas substructures. I also analyzed CH<sub>3</sub>CN spectral lines to estimate the temperatures and densities of the molecular gas.</p>
-        <p>I'm continuing this work and plan to submit it for publication soon!</p>
+        <p>Using radio observations, I investigated how these different environments shape star formation. I compared molecular tracers such as <sup>13</sup>CO and N<sub>2</sub>H<sup>+</sup> to assess how well they trace dense gas and created velocity decomposition maps to identify distinct gas structures. I also examined how the radiation field affects the distributions of HCN and CN, finding similar large-scale variations in both regions despite their differing radiation environments.</p>
+        <p>Previous studies have used dust observations to estimate temperatures of 28 K for star-forming cores in the Carina Nebula. I explored whether molecular emission lines, like CH<sub>3</sub>CN, could provide more precise temperatures for individual cores and help refine their estimated masses. My results suggest that Northern Cloud cores are warmer, with temperatures closer to <strong>40–50 K</strong>. These higher temperatures imply that the cores are <strong>nearly half as massive as previously thought</strong>, changing our understanding of their gravitational stability.</p>
+        <p>This project is ongoing, and I plan to submit it for publication soon. <a href="research/jp_fall.pdf" target="_blank" rel="noopener noreferrer">Read the paper's PDF</a></p>
       </div>
       <!-- Original plot locations and background references: research/carina-sources.txt -->
       <figure class="research-gallery">
@@ -306,6 +310,26 @@
           <button type="button" data-direction="1" aria-label="Next Carina image">&rarr;</button>
         </div>
         <figcaption id="carina-photo-caption" aria-live="polite">The Northern Cloud at 101 GHz, with the compact cores NC1–NC3 highlighted.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="rv-research" class="research-section" aria-labelledby="rv-title">
+    <h2 id="rv-title">Machine-Learning for Radial Velocity Prediction</h2>
+    <div class="research-layout">
+      <div class="research-copy">
+        <p>I’m currently investigating whether we can use machine learning to improve stellar radial velocity estimates for exoplanet detection. At NASA JPL, under the mentorship of Dr. Sam Halverson and Virisha Timmaraju, I’m applying convolutional neural networks to different representations of stellar spectra to explore how we can better identify planetary signals.</p>
+        <p>Astronomers search for exoplanets by measuring periodic Doppler shifts in stellar spectra caused by orbiting planets. One goal is to find potentially habitable worlds, including Earth-like planets orbiting Sun-like stars. These planets induce radial velocity signals of only about <strong>0.1 m/s</strong> in their host stars. For comparison, stellar variability associated with magnetic activity can produce signals with amplitudes of <strong>0.3 m/s</strong>, making it challenging to detect these elusive planets.</p>
+        <p>My research explores how machine-learning models perform across different types of stars and high-resolution spectrographs, with the goal of disentangling stellar variability from planetary signals. This work is also part of my Princeton senior thesis!</p>
+      </div>
+      <figure class="research-gallery">
+        <img id="rv-image" src="research/cnn-periodogram-rv.png" alt="CNN periodogram above the phase-binned radial velocity observations and fitted signal." loading="lazy">
+        <div class="photo-controls">
+          <button type="button" data-direction="-1" aria-label="Previous radial velocity image">&larr;</button>
+          <span id="rv-photo-count">1 / 2</span>
+          <button type="button" data-direction="1" aria-label="Next radial velocity image">&rarr;</button>
+        </div>
+        <figcaption id="rv-photo-caption" aria-live="polite">CNN periodogram and phase-binned radial velocity observations.</figcaption>
       </figure>
     </div>
   </section>
@@ -392,6 +416,24 @@
       image.alt = photo.alt;
       document.getElementById("carina-photo-count").textContent = `${currentCarinaPhoto + 1} / ${carinaPhotos.length}`;
       document.getElementById("carina-photo-caption").textContent = photo.caption;
+    });
+  });
+
+  const rvPhotos = [
+    { src: "research/cnn-periodogram-rv.png", alt: "CNN periodogram above the phase-binned radial velocity observations and fitted signal.", caption: "CNN periodogram and phase-binned radial velocity observations." },
+    { src: "research/spectral-shell-method.png", alt: "Schematic of Doppler-shifted spectra and their corresponding continuous shells for three observations.", caption: "Schematic of the spectral shell method: Doppler shifts and their corresponding shells." }
+  ];
+  let currentRvPhoto = 0;
+
+  document.querySelectorAll("#rv-research .photo-controls button").forEach(button => {
+    button.addEventListener("click", () => {
+      currentRvPhoto = (currentRvPhoto + Number(button.dataset.direction) + rvPhotos.length) % rvPhotos.length;
+      const photo = rvPhotos[currentRvPhoto];
+      const image = document.getElementById("rv-image");
+      image.src = photo.src;
+      image.alt = photo.alt;
+      document.getElementById("rv-photo-count").textContent = `${currentRvPhoto + 1} / ${rvPhotos.length}`;
+      document.getElementById("rv-photo-caption").textContent = photo.caption;
     });
   });
 </script>
